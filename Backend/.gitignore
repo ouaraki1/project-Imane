@@ -1,2 +1,14 @@
-.env
+# Ignorer node_modules
 node_modules/
+Frontend/node_modules/
+Backend/node_modules/
+
+# Ignorer les fichiers lourds
+Frontend/public/Assets/
+*.mp4
+*.zip
+*.psd
+
+# Fichiers temporaires
+.env
+.DS_Store
