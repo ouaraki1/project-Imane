@@ -1,0 +1,34 @@
+/* Styles for screen sizes up to 600px wide (typical mobile) */
+@media screen and (max-width: 600px) {
+    /* 1. Make sure the container holding all content is 100% width 
+          and has minimal padding/margin.
+    */
+    .main-container {
+        width: 100%;
+        padding: 0 10px; /* Small padding on the sides */
+    }
+    
+    /* 2. Make the key text large and readable on a phone. 
+       (Adjust the class/ID name to match your HTML)
+    */
+    .headline-text {
+        font-size: 8vw; /* Scales the font size to the width of the viewport */
+        line-height: 1.2;
+    }
+
+    /* 3. Ensure images fill their containers.
+    */
+    .Acceuil, .Acceuil img {
+        width: 100%;
+        margin-left: 0; /* Remove fixed margins */
+    }
+    
+    /* 4. Re-evaluate your ::after pseudo-element properties, 
+       especially width and height, to use percentages or vh/vw:
+    */
+    .Acceuil::after {
+        left: 0; 
+        width: 100%; 
+        height: auto; /* Or use a percentage of the parent height */
+    }
+}
