@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import AOS from 'aos';
 import 'aos/dist/aos.css'; // Import the AOS styles
 import './App.css';
-import Nav from "./Components/Home/Nav/Nav.js"
 import Footer from './Components/Home/Footer/Footer.js';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Acceuil from './Components/Home/Acceuil/Acceuil.js';
@@ -36,8 +35,6 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Nav />
-
         <Routes>
           <Route path="/" element={
             <>
@@ -50,6 +47,7 @@ function App() {
             </>
           }
           />
+          {/* client */}
           <Route path="/ContactForm" element={<ContactForm />} />
           <Route path="/Devis" element={<Devis />} />
           <Route path="/EcrantGeant" element={<EcrantGeant />} />
@@ -57,7 +55,6 @@ function App() {
           <Route path="/Totem" element={<Totem />} />
           <Route path="/Detail/:id" element={<Detail />} />
           {/* admin */}
-
           <Route path="/login" element={<DashboardLogin />} />
           <Route
             path="/dashboardHome"

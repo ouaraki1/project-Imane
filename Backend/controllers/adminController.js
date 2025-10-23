@@ -31,3 +31,26 @@ export const createAdminManual = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
+
+export const updateAdmin = async (req, res) => {
+  try {
+    const adminId = req.params.id;
+    const { name, email, password } = req.body;
+
+    const admin = await Admin.findById(adminId);
+    if (!admin) return res.status(404).json({ message: "Admin introuvable" });
+
+    if (name) admin.name = name;
+    if (email) admin.email = email;
+
+    if (password) {
+      const hash = await bcrypt.hash(password, 10);
+      admin.password = hash;
+    }
+
+    await admin.save();
+    res.json({ message: "Admin mis à jour avec succès", admin });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};

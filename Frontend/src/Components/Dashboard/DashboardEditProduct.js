@@ -57,7 +57,7 @@ const DashboardEditProduct = () => {
 
     if (imagesToKeep.length > 0) {
       imagesToKeep.forEach((img) => {
-        data.append("oldImages[]", img);
+        data.append("oldImages", img);
       });
     }
 

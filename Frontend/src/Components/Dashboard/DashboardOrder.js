@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -39,21 +38,29 @@ const DashboardOrder = () => {
     setContacts((prev) => prev.filter((c) => c._id !== id));
   };
 
-  const toggleOrderStatus = (id) => {
-    setOrders((prev) =>
-      prev.map((o) =>
-        o._id === id ? { ...o, status: o.status === "done" ? "pending" : "done" } : o
-      )
-    );
+  const toggleOrderStatus = async (id) => {
+    try {
+      const res = await axios.patch(`http://localhost:5000/api/commandes/${id}/status`);
+      setOrders((prev) =>
+        prev.map((o) => (o._id === id ? res.data : o))
+      );
+    } catch (err) {
+      console.error("Erreur lors du changement de statut commande:", err);
+    }
   };
 
-  const toggleContactStatus = (id) => {
-    setContacts((prev) =>
-      prev.map((c) =>
-        c._id === id ? { ...c, status: c.status === "done" ? "pending" : "done" } : c
-      )
-    );
+  const toggleContactStatus = async (id) => {
+    try {
+      const res = await axios.patch(`http://localhost:5000/api/contacts/${id}/status`);
+      setContacts((prev) =>
+        prev.map((c) => (c._id === id ? res.data : c))
+      );
+    } catch (err) {
+      console.error("Erreur lors du changement de statut contact:", err);
+    }
   };
+
+
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -108,8 +115,8 @@ const DashboardOrder = () => {
                   <button
                     onClick={() => toggleOrderStatus(o._id)}
                     className={`px-3 py-1 rounded-lg font-semibold ${o.status === "done"
-                        ? "bg-green-500 text-white"
-                        : "bg-yellow-500 text-black"
+                      ? "bg-green-500 text-white"
+                      : "bg-yellow-500 text-black"
                       }`}
                   >
                     {o.status === "done" ? "Done" : "Pending"}
@@ -155,8 +162,8 @@ const DashboardOrder = () => {
                   <button
                     onClick={() => toggleContactStatus(c._id)}
                     className={`px-3 py-1 rounded-lg font-semibold ${c.status === "done"
-                        ? "bg-green-500 text-white"
-                        : "bg-yellow-500 text-black"
+                      ? "bg-green-500 text-white"
+                      : "bg-yellow-500 text-black"
                       }`}
                   >
                     {c.status === "done" ? "Done" : "Pending"}

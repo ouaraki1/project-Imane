@@ -11,7 +11,6 @@ import {
 } from "../controllers/productController.js";
 
 const router = express.Router();
-
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 

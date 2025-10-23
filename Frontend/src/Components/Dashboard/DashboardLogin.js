@@ -1,9 +1,7 @@
-
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-
+import Nav from "../Home/Nav/Nav"
 const PRIMARY_ORANGE = "#F77F00";
 const DARK_NAVY = "#0F2A48";
 
@@ -26,7 +24,6 @@ const DashboardLogin = () => {
       });
 
       localStorage.setItem("token", res.data.token);
-
       navigate("/dashboardHome");
     } catch (err) {
       setError(err.response?.data?.message || "Erreur lors de la connexion");
@@ -36,6 +33,8 @@ const DashboardLogin = () => {
   };
 
   return (
+    <>
+    <Nav/>
     <div className="min-h-screen flex items-center justify-center bg-[#EEF0F0]">
       <div className="w-full max-w-md p-8 space-y-6 bg-white rounded-2xl shadow-xl">
         <h2
@@ -97,8 +96,19 @@ const DashboardLogin = () => {
             </button>
           </div>
         </form>
+
+        {/* 🔹 Nouveau bouton pour accéder à la page d'accueil */}
+        <div className="text-center pt-4">
+          <button
+            onClick={() => navigate("/")}
+            className="px-6 py-2 bg-gray-200 text-gray-800 rounded-xl font-semibold shadow-sm hover:bg-gray-300 transition"
+          >
+            ← Retour à l'accueil
+          </button>
+        </div>
       </div>
     </div>
+    </>
   );
 };
 
